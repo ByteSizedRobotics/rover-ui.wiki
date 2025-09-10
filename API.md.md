@@ -2,35 +2,42 @@
 
 Table of Contents
 
-- [Potholes `/api/potholes`](#potholes-apipotholes)
+- [Images `/api/images`](#images-apiimages)
 
-## Potholes `/api/potholes`
+## Images `/api/images`
 
-### Create Pothole Report
+### Create Image
 
-`POST /api/potholes`
+`POST /api/images`
 
-Create a new pothole report with image upload. Image currently saved at `/uploads` directory.
+Create a new image with upload. Image currently saved at `/uploads` directory. Will return the ID of the created image.
 
 #### Request Parameters
 
-- `image` (file, required): The image file of the pothole.
-- `pathId` (integer, required): The ID of the path where the pothole is located.
-- `latitude` (float, required): The latitude of the pothole location.
-- `longitude` (float, required): The longitude of the pothole location.
-- `severity` (integer, required): The severity level of the pothole (1-5).
+- `image` (file, required): The image file to upload.
+
+#### Response
+
+- `201 Created`: Image successfully created. Returns the ID of the created image.
+  - Example Response Body:
+
+    ```json
+    {
+        "image_id": 1
+    }
+    }
+    ```
+
+- `400 Bad Request`: Missing required fields.
+- `500 Internal Server Error`: An error occurred on the server.
 
 #### Example Request
 
 Example using `curl`:
 
 ```bash
-curl -X POST http://localhost:5173/api/potholes \
-    -F "image=@/home/syeadz/Downloads/cat.jpeg" \
-    -F "pathId=1" \
-    -F "latitude=45.4215" \
-    -F "longitude=-75.6972" \
-    -F "severity=2"
+curl -X POST http://localhost:5173/api/images \
+    -F "image=@/home/syeadz/Downloads/cat.jpeg"
 ```
 
 #### Notes
