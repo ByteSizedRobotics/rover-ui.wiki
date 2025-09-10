@@ -137,7 +137,9 @@ curl -X PATCH http://localhost:5173/api/detections/1 \
     -H "Content-Type: application/json" \
     -d '{
         "areaScore": 85,
-        "depthScore": 90
+        "depthScore": 90,
+
+        "falsePositive": false
     }'
 ```
 
