@@ -95,3 +95,55 @@ curl -X POST http://localhost:5173/api/detections \
 - The `bbox` should be an array of four numbers representing the coordinates of the bounding box.
 - The `confidence` should be a float value between 0 and 1.
 - Optional fields can be omitted if not applicable.
+
+### Update Detection Scores
+
+`PATCH /api/detections/[id]`
+
+Update the area score and/or depth score for a specific detection.
+
+#### Request Parameters
+
+- `areaScore` (integer, optional): The updated area score for the detection.
+- `depthScore` (integer, optional): The updated depth score for the detection.
+
+#### Response
+
+- `200 OK`: Detection scores successfully updated.
+  - Example Response Body:
+
+    ```json
+    {
+        "id": 1,
+        "imageId": 1,
+        "bbox": "(100,150,200,250)",
+        "confidence": 0.92,
+        "areaScore": 85,
+        "depthScore": 90,
+        "falsePositive": false,
+    }
+    ```
+
+- `400 Bad Request`: Missing required fields or invalid data.
+- `404 Not Found`: Detection not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X PATCH http://localhost:5173/api/detections/1 \
+    -H "Content-Type: application/json" \
+    -d '{
+        "areaScore": 85,
+        "depthScore": 90
+    }'
+```
+
+#### Notes
+
+- Ensure that the detection ID provided in the URL exists in the database.
+- The `areaScore` and `depthScore` should be integer values between 0 and 100.
+- You can update either or both scores in a single request.
+- It's not possible to update other fields (like `imageId`, `confidence`, or `bbox`) using this endpoint.
