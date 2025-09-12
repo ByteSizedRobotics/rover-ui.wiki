@@ -58,4 +58,7 @@ Routes require authentication. Non-authenticated users will be redirected to the
 
 [API Reference](API.md)
 
-- `POST /api/potholes` - Create a new pothole report with image upload
+- `POST /api/images` - Upload an image.
+- `GET /api/images` - Get a list of all uploaded images.
+- `POST /api/detections` - Upload a detection.
+- `PATCH /api/detections/:id` - Update a detection.

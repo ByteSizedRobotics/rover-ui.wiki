@@ -139,7 +139,7 @@ curl -X PATCH http://localhost:5173/api/detections/1 \
         "areaScore": 85,
         "depthScore": 90,
 
-        "falsePositive": false
+        "falsePositive": 1
     }'
 ```
 
@@ -147,5 +147,6 @@ curl -X PATCH http://localhost:5173/api/detections/1 \
 
 - Ensure that the detection ID provided in the URL exists in the database.
 - The `areaScore` and `depthScore` should be integer values between 0 and 100.
-- You can update either or both scores in a single request.
+- `falsePositive` should be an integer value of either 0 (false) or 1 (true).
+- You can update as many valid fields as you want in a single request.
 - It's not possible to update other fields (like `imageId`, `confidence`, or `bbox`) using this endpoint.
