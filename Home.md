@@ -62,3 +62,24 @@ Routes require authentication. Non-authenticated users will be redirected to the
 - `GET /api/images` - Get a list of all uploaded images.
 - `POST /api/detections` - Upload a detection.
 - `PATCH /api/detections/:id` - Update a detection.
+
+## Database
+
+[Database Reference](Database.md)
+
+Database is handled using Drizzle ORM. You can see details under `drizzle/` and `src/lib/server/db/`. There is an issue with Drizzle ORM where it does not support Linestring type in PostgreSQL, as a workaround we are using raw SQL queries for now and manually updating the schema in migrations.
+
+## Testing
+
+[Testing Reference](Testing.md)
+
+Testing is done using Vitest and Supertest. You can run the tests by running `npm run test`, but be sure to run `npm run build` beforehand. Make sure to have the database running before running the tests. You can use the `docker-compose.test.yml` file to start a test database. The database will be automatically created and dropped after the tests are done.
+
+1. Run `docker-compose -f docker-compose.test.yml up -d` to start the test database.
+2. Run `npm run build` to build the project.
+3. Run `npm run test` to run the tests.
+4. Run `docker-compose -f docker-compose.test.yml down` to stop and remove the test database.
+
+## Known Issues, Limitations, and Workarounds
+
+- Drizzle ORM does not support the Linestring type in PostgreSQL, so we are using raw SQL queries for now and manually updating the schema in migrations.
