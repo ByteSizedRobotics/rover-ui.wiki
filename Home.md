@@ -71,8 +71,8 @@ Database is handled using Drizzle ORM. You can see details under `drizzle/` and 
 
 You will need to have the database running. You can use the `docker-compose.yml` file in the root of the repository to start the database. Then you need to run the migrations to create the tables if they do not exist.
 
-1. Run `docker-compose up -d` to start the database
-2. Run `npx drizzle-kit migrate` to run the migrations
+1. Run `npm run db:start` or `docker-compose up -d` to start the database
+2. Run `npm run db:migrate` or `npx drizzle-kit migrate` to run the migrations
 3. The database will be running on `localhost:5432`
 
 There's also a test database, see next section.
