@@ -69,6 +69,14 @@ Routes require authentication. Non-authenticated users will be redirected to the
 
 Database is handled using Drizzle ORM. You can see details under `drizzle/` and `src/lib/server/db/`. There is an issue with Drizzle ORM where it does not support Linestring type in PostgreSQL, as a workaround we are using raw SQL queries for now and manually updating the schema in migrations.
 
+You will need to have the database running. You can use the `docker-compose.yml` file in the root of the repository to start the database. Then you need to run the migrations to create the tables if they do not exist.
+
+1. Run `docker-compose up -d` to start the database
+2. Run `npx drizzle-kit migrate` to run the migrations
+3. The database will be running on `localhost:5432`
+
+There's also a test database, see next section.
+
 ## Testing
 
 [Testing Reference](Testing.md)
