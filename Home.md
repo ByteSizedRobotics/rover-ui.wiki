@@ -60,8 +60,13 @@ Routes require authentication. Non-authenticated users will be redirected to the
 
 - `POST /api/images` - Upload an image.
 - `GET /api/images` - Get a list of all uploaded images.
+- `GET /api/images/:id` - Get a specific image by ID.
+- `DELETE /api/images/:id` - Delete a specific image by ID.
+- `GET /api/detections` - Get a list of all detections.
 - `POST /api/detections` - Upload a detection.
+- `GET /api/detections/:id` - Get a specific detection by ID.
 - `PATCH /api/detections/:id` - Update a detection.
+- `DELETE /api/detections/:id` - Delete a specific detection by ID.
 
 ## Database
 

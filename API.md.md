@@ -7,6 +7,42 @@ Table of Contents
 
 ## Images `/api/images`
 
+### Get all Images
+
+`GET /api/images`
+
+Retrieve a list of all uploaded images.
+
+#### Response
+
+- `200 OK`: Returns an array of image objects.
+  - Example Response Body:
+
+    ```json
+    [
+        {
+            "id": 1,
+            "filePath": "/uploads/image1.jpg",
+            "uploadedAt": "2023-10-01T12:34:56.789Z"
+        },
+        {
+            "id": 2,
+            "filePath": "/uploads/image2.jpg",
+            "uploadedAt": "2023-10-02T12:34:56.789Z"
+        }
+    ]
+    ```
+
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/images
+```
+
 ### Create Image
 
 `POST /api/images`
@@ -44,7 +80,104 @@ curl -X POST http://localhost:5173/api/images \
 
 There is currently an issue with cross-site form submissions. It has been turned off for now, but would be required for production.
 
+
+### Get Image by ID
+
+`GET /api/images/[id]`
+
+Retrieve a specific image by its ID.
+
+#### Response
+
+- `200 OK`: Returns the image object.
+  - Example Response Body:
+
+    ```json
+    {
+        "id": 1,
+        "filePath": "/uploads/image1.jpg",
+        "uploadedAt": "2023-10-01T12:34:56.789Z"
+    }
+    ```
+
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Image not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/images/1
+```
+
+### Delete Image by ID
+
+`DELETE /api/images/[id]`
+
+Delete a specific image by its ID.
+
+#### Response
+
+- `204 No Content`: Image successfully deleted.
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Image not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X DELETE http://localhost:5173/api/images/1
+```
+
 ## Detections `/api/detections`
+
+### Get all Detections
+
+`GET /api/detections`
+
+Retrieve a list of all detections.
+
+#### Response
+
+- `200 OK`: Returns an array of detection objects.
+  - Example Response Body:
+
+    ```json
+    [
+        {
+            "id": 1,
+            "imageId": 1,
+            "bbox": "(100,150,200,250)",
+            "confidence": 0.92,
+            "areaScore": 85,
+            "depthScore": 90,
+            "falsePositive": false
+        },
+        {
+            "id": 2,
+            "imageId": 1,
+            "bbox": "(50,75,150,175)",
+            "confidence": 0.85,
+            "areaScore": 80,
+            "depthScore": 85,
+            "falsePositive": true
+        }
+    ]
+    ```
+
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/detections
+```
 
 ### Create Detection
 
@@ -96,7 +229,30 @@ curl -X POST http://localhost:5173/api/detections \
 - The `confidence` should be a float value between 0 and 1.
 - Optional fields can be omitted if not applicable.
 
-### Update Detection Scores
+### Get Detection by ID
+
+`GET /api/detections/[id]`
+
+Retrieve a specific detection by its ID.
+
+#### Response
+
+- `200 OK`: Returns the detection object.
+  - Example Response Body:
+
+    ```json
+    {
+        "id": 1,
+        "imageId": 1,
+        "bbox": "(100,150,200,250)",
+        "confidence": 0.92,
+        "areaScore": 85,
+        "depthScore": 90,
+        "falsePositive": false
+    }
+    ```
+
+### Update Detection Scores by ID
 
 `PATCH /api/detections/[id]`
 
@@ -150,3 +306,28 @@ curl -X PATCH http://localhost:5173/api/detections/1 \
 - `falsePositive` should be an integer value of either 0 (false) or 1 (true).
 - You can update as many valid fields as you want in a single request.
 - It's not possible to update other fields (like `imageId`, `confidence`, or `bbox`) using this endpoint.
+
+### Delete Detection by ID
+
+`DELETE /api/detections/[id]`
+Delete a specific detection by its ID.
+#### Response
+- `200 OK`: Detection successfully deleted. Returns a success message.
+  - Example Response Body:
+
+    ```json
+    {
+        "message": "Detection deleted successfully"
+    }
+    ```
+
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Detection not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+```bash
+curl -X DELETE http://localhost:5173/api/detections/1
+```
