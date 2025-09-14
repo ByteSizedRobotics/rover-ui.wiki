@@ -78,8 +78,9 @@ curl -X POST http://localhost:5173/api/images \
 
 #### Notes
 
-There is currently an issue with cross-site form submissions. It has been turned off for now, but would be required for production.
-
+- There is currently an issue with cross-site form submissions. It has been turned off for now, but would be required for production.
+- The path ID is figured out from the rover which is currently on a path.
+- The location is figured out from the rover's current GPS coordinates.
 
 ### Get Image by ID
 
