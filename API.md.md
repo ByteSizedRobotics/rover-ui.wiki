@@ -2,8 +2,188 @@
 
 Table of Contents
 
+- [Paths `/api/paths`](#paths-apipaths)
 - [Images `/api/images`](#images-apiimages)
 - [Detections `/api/detections`](#detections-apidetections)
+
+
+## Paths `/api/paths`
+
+Paths are special because they use the unsupported data type which is `LineString`. This means that you will need to use raw SQL queries to interact with this table. Luckily, the endpoints take care of this for you as they will be parsed in the `GeoJSON` format.
+
+### Get all Paths
+
+`GET /api/paths`
+
+Retrieve a list of all paths.
+
+#### Response
+
+- `200 OK`: Returns an array of path objects.
+  - Example Response Body:
+
+    ```json
+    [
+    {
+        "id": 2,
+        "rover_id": 2,
+        "timestamp": "2025-09-14 17:51:45.658099+00",
+        "route": {
+        "type": "LineString",
+        "coordinates": [
+            [
+            -73.55,
+            45.49
+            ],
+            [
+            -73.54,
+            45.48
+            ]
+        ]
+        }
+    },
+    {
+        "id": 1,
+        "rover_id": 1,
+        "timestamp": "2025-09-14 17:51:45.658099+00",
+        "route": {
+        "type": "LineString",
+        "coordinates": [
+            [
+            -73.57,
+            45.5
+            ],
+            [
+            -73.58,
+            45.51
+            ]
+        ]
+        }
+    }
+    ]
+    ```
+
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/paths
+```
+
+### Create Path
+
+`POST /api/paths`
+
+Create a new path. Will return the created path object.
+
+#### Request Parameters
+
+- `rover_id` (integer, required): The ID of the rover associated with the path.
+- `route` (GeoJSON LineString, required): The route of the path in GeoJSON LineString format.
+
+#### Response
+
+- `201 Created`: Path successfully created. Returns the created path object.
+  - Example Response Body:
+
+    ```json
+    {
+        "id": 3,
+        "rover_id": 1,
+        "timestamp": "2023-10-01T12:34:56.789Z",
+        "route": {
+            "type": "LineString",
+            "coordinates": [
+                [-73.57, 45.5],
+                [-73.58, 45.51]
+            ]
+        }
+    }
+    ```
+
+- `400 Bad Request`: Missing required fields or invalid data.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X POST http://localhost:5173/api/paths \
+    -H "Content-Type: application/json" \
+    -d '{
+    "rover_id": 1,
+    "route": {
+        "type": "LineString",
+        "coordinates": [
+            [-73.57, 45.5],
+            [-73.58, 45.51]
+        ]
+    }
+    }'
+```
+
+### Get Path by ID
+
+`GET /api/paths/[id]`
+
+Retrieve a specific path by its ID.
+
+#### Response
+
+- `200 OK`: Returns the path object.
+  - Example Response Body:
+
+    ```json
+    {
+        "id": 1,
+        "rover_id": 1,
+        "timestamp": "2023-10-01T12:34:56.789Z",
+        "route": {
+            "type": "LineString",
+            "coordinates": [
+                [-73.57, 45.5],
+                [-73.58, 45.51]
+            ]
+        }
+    }
+    ```
+
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Path not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/paths/1
+```
+
+### Delete Path by ID
+
+`DELETE /api/paths/[id]`
+
+Delete a specific path by its ID.
+
+#### Response
+
+- `204 No Content`: Path successfully deleted.
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Path not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X DELETE http://localhost:5173/api/paths/1
+```
 
 ## Images `/api/images`
 
