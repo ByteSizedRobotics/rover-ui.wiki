@@ -2,10 +2,153 @@
 
 Table of Contents
 
+- [Rovers `/api/rovers`](#rovers-apirovers)
 - [Paths `/api/paths`](#paths-apipaths)
 - [Images `/api/images`](#images-apiimages)
 - [Detections `/api/detections`](#detections-apidetections)
 
+## Rovers `/api/rovers`
+
+### Get all Rovers
+
+`GET /api/rovers`
+
+Retrieve a list of all rovers.
+
+#### Response
+
+- `200 OK`: Returns an object with a `roversData` array.
+  - Example Response Body:
+
+    ```json
+    {
+      "roversData": [
+        {
+          "id": 1,
+          "name": "Rover 1",
+          "ipAddress": "192.168.1.10"
+        },
+        {
+          "id": 2,
+          "name": "Rover 2",
+          "ipAddress": "192.168.1.11"
+        }
+      ]
+    }
+    ```
+
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/rovers
+```
+
+### Create Rover
+
+`POST /api/rovers`
+
+Create a new rover.
+
+#### Request Parameters
+
+- `name` (string, required): The name of the rover.
+- `ipAddress` (string, required): The IP address of the rover.
+
+#### Response
+
+- `201 Created`: Rover successfully created. Returns the created rover object.
+  - Example Response Body:
+
+    ```json
+    {
+      "rover": {
+        "id": 3,
+        "name": "Test Rover",
+        "ipAddress": "192.168.1.100"
+      }
+    }
+    ```
+
+- `400 Bad Request`: Missing required fields.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X POST http://localhost:5173/api/rovers \
+  -H "Content-Type: application/json" \
+  -d '{"name": "Test Rover", "ipAddress": "192.168.1.100"}'
+```
+
+---
+
+## Rovers by ID `/api/rovers/[id]`
+
+### Get Rover by ID
+
+`GET /api/rovers/[id]`
+
+Retrieve a specific rover by its ID.
+
+#### Response
+
+- `200 OK`: Returns the rover object.
+  - Example Response Body:
+
+    ```json
+    {
+      "id": 1,
+      "name": "Rover 1",
+      "ipAddress": "192.168.1.10"
+    }
+    ```
+
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Rover not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X GET http://localhost:5173/api/rovers/1
+```
+
+### Delete Rover by ID
+
+`DELETE /api/rovers/[id]`
+
+Delete a specific rover by its ID.
+
+#### Response
+
+- `200 OK`: Rover successfully deleted. Returns a success message.
+  - Example Response Body:
+
+    ```json
+    {
+      "message": "Rover deleted successfully"
+    }
+    ```
+
+- `400 Bad Request`: Invalid ID format.
+- `404 Not Found`: Rover not found.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X DELETE http://localhost:5173/api/rovers/1
+```
 
 ## Paths `/api/paths`
 
