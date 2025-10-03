@@ -6,6 +6,7 @@ Table of Contents
 - [Paths `/api/paths`](#paths-apipaths)
 - [Images `/api/images`](#images-apiimages)
 - [Detections `/api/detections`](#detections-apidetections)
+- [Logs `/api/rovers/[id]/logs`](#logs-apiroversidlogs)
 
 ## Rovers `/api/rovers`
 
@@ -654,4 +655,66 @@ Delete a specific detection by its ID.
 Example using `curl`:
 ```bash
 curl -X DELETE http://localhost:5173/api/detections/1
+```
+
+## Logs `/api/rovers/[id]/logs`
+
+### Create Log
+
+`POST /api/rovers/[id]/logs`
+
+Create a new log entry for a specific rover.
+
+#### Request Parameters
+
+- `latitude` (float, required): The latitude of the rover.
+- `longitude` (float, required): The longitude of the rover.
+- `altitude` (float, required): The altitude of the rover.
+- `roll` (float, required): The roll of the rover.
+- `pitch` (float, required): The pitch of the rover.
+- `yaw` (float, required): The yaw of the rover.
+- `temperature` (float, required): The temperature of the rover.
+- `voltage` (float, required): The voltage of the rover.
+
+#### Response
+
+- `201 Created`: Log entry successfully created. Returns the created log object.
+  - Example Response Body:
+
+    ```json
+    {
+        "id": 1,
+        "rover_id": 1,
+        "timestamp": "2023-10-01T12:34:56.789Z",
+        "latitude": 45.5017,
+        "longitude": -73.5673,
+        "altitude": 10.5,
+        "roll": 0.0,
+        "pitch": 0.0,
+        "yaw": 90.0,
+        "temperature": 22.5,
+        "voltage": 12.6
+    }
+    ```
+
+- `400 Bad Request`: Missing required fields or invalid data.
+- `500 Internal Server Error`: An error occurred on the server.
+
+#### Example Request
+
+Example using `curl`:
+
+```bash
+curl -X POST http://localhost:5173/api/rovers/1/logs \
+    -H "Content-Type: application/json" \
+    -d '{
+    "latitude": 45.5017,
+    "longitude": -73.5673,
+    "altitude": 10.5,
+    "roll": 0.0,
+    "pitch": 0.0,
+    "yaw": 90.0,
+    "temperature": 22.5,
+    "voltage": 12.6
+    }'
 ```
